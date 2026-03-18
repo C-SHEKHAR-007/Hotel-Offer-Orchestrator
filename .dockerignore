@@ -1,0 +1,16 @@
+node_modules
+dist
+npm-debug.log
+.git
+.gitignore
+.env
+.env.local
+.env.*.local
+*.md
+tests
+coverage
+.vscode
+.idea
+logs
+temporal-data
+postman
