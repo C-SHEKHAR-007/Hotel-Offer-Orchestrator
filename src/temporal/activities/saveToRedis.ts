@@ -2,10 +2,7 @@ import { AggregatedHotel } from "../../types";
 import { saveHotelsToRedis } from "../../services/redis.service";
 import logger from "../../utils/logger";
 
-/**
- * Activity to save deduplicated hotels to Redis
- * Uses Redis Sorted Set with price as score for efficient range queries
- */
+// Save hotels to Redis sorted set
 export async function saveToRedis(city: string, hotels: AggregatedHotel[]): Promise<void> {
 	logger.info("Saving hotels to Redis", { city, count: hotels.length });
 

@@ -1,9 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import logger from "../../utils/logger";
 
-/**
- * Global error handling middleware
- */
+// global error handler
 export function errorHandler(err: Error, req: Request, res: Response, next: NextFunction): void {
 	logger.error("Unhandled error", {
 		error: err.message,
@@ -21,9 +19,7 @@ export function errorHandler(err: Error, req: Request, res: Response, next: Next
 	});
 }
 
-/**
- * 404 Not Found handler
- */
+// 404 handler
 export function notFoundHandler(req: Request, res: Response): void {
 	logger.warn("Route not found", { path: req.path, method: req.method });
 

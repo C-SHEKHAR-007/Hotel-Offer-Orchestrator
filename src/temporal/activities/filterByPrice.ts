@@ -2,10 +2,7 @@ import { AggregatedHotel } from "../../types";
 import { getHotelsFromRedis } from "../../services/redis.service";
 import logger from "../../utils/logger";
 
-/**
- * Activity to filter hotels by price range from Redis
- * Uses Redis ZRANGEBYSCORE for efficient range queries
- */
+// Filter hotels by price range using Redis ZRANGEBYSCORE
 export async function filterByPriceRange(
 	city: string,
 	minPrice?: number,

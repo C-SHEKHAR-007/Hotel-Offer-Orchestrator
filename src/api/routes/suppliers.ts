@@ -6,10 +6,7 @@ import { SupplierHotel } from "../../types";
 
 const router = Router();
 
-/**
- * Mock Supplier A endpoint
- * GET /supplierA/hotels?city=xxx
- */
+// GET /supplierA/hotels?city=xxx
 router.get("/supplierA/hotels", async (req: Request, res: Response) => {
 	const city = req.query.city as string;
 
@@ -21,7 +18,7 @@ router.get("/supplierA/hotels", async (req: Request, res: Response) => {
 
 	logger.debug("Supplier A request", { city });
 
-	// Simulate network delay (50-150ms)
+	// fake delay
 	await new Promise((resolve) => setTimeout(resolve, 50 + Math.random() * 100));
 
 	const hotels: SupplierHotel[] = getSupplierAHotels(city);
@@ -31,10 +28,7 @@ router.get("/supplierA/hotels", async (req: Request, res: Response) => {
 	return res.json(hotels);
 });
 
-/**
- * Mock Supplier B endpoint
- * GET /supplierB/hotels?city=xxx
- */
+// GET /supplierB/hotels?city=xxx
 router.get("/supplierB/hotels", async (req: Request, res: Response) => {
 	const city = req.query.city as string;
 
@@ -46,7 +40,7 @@ router.get("/supplierB/hotels", async (req: Request, res: Response) => {
 
 	logger.debug("Supplier B request", { city });
 
-	// Simulate network delay (50-150ms)
+	// fake delay
 	await new Promise((resolve) => setTimeout(resolve, 50 + Math.random() * 100));
 
 	const hotels: SupplierHotel[] = getSupplierBHotels(city);

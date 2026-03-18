@@ -1,13 +1,11 @@
 import { Request, Response, NextFunction } from "express";
 import logger from "../../utils/logger";
 
-/**
- * Request logging middleware
- */
+// log incoming requests
 export function requestLogger(req: Request, res: Response, next: NextFunction): void {
 	const startTime = Date.now();
 
-	// Log when response finishes
+	// log on finish
 	res.on("finish", () => {
 		const duration = Date.now() - startTime;
 

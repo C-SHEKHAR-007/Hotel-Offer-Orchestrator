@@ -2,15 +2,12 @@ import { getSupplierBHotels } from "../../data/supplierB.data";
 import { SupplierResponse } from "../../types";
 import logger from "../../utils/logger";
 
-/**
- * Activity to fetch hotels from Supplier B
- * In a real implementation, this would make an HTTP call to the supplier API
- */
+// Fetch hotels from Supplier B (mocked)
 export async function fetchFromSupplierB(city: string): Promise<SupplierResponse> {
 	logger.info("Fetching hotels from Supplier B", { city });
 
 	try {
-		// Simulate network delay (100-300ms)
+		// simulate network latency
 		await new Promise((resolve) => setTimeout(resolve, 100 + Math.random() * 200));
 
 		const hotels = getSupplierBHotels(city);

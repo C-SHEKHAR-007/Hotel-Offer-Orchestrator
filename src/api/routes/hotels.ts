@@ -9,14 +9,7 @@ import { HotelQueryParams, ApiResponse, AggregatedHotel } from "../../types";
 
 const router = Router();
 
-/**
- * GET /api/hotels
- *
- * Query Parameters:
- * - city (required): City name to search hotels
- * - minPrice (optional): Minimum price filter
- * - maxPrice (optional): Maximum price filter
- */
+// GET /api/hotels?city=xxx&minPrice=xxx&maxPrice=xxx
 router.get("/", async (req: Request<{}, {}, {}, HotelQueryParams>, res: Response) => {
 	const { city, minPrice, maxPrice } = req.query;
 

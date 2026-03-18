@@ -1,15 +1,7 @@
 import { SupplierHotel, AggregatedHotel } from "../../types";
 import logger from "../../utils/logger";
 
-/**
- * Activity to deduplicate hotels and select the best price for each hotel name
- *
- * Algorithm:
- * 1. Create a map keyed by hotel name (case-insensitive)
- * 2. For each hotel from Supplier A, add to map
- * 3. For each hotel from Supplier B, compare price and keep cheaper one
- * 4. Return array of aggregated hotels
- */
+// Dedupe hotels by name and keep the cheaper one
 export async function deduplicateHotels(
 	hotelsA: SupplierHotel[],
 	hotelsB: SupplierHotel[],

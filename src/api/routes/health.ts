@@ -8,15 +8,7 @@ import { HealthStatus, ServiceStatus } from "../../types";
 
 const router = Router();
 
-/**
- * GET /health
- *
- * Health check endpoint that reports status of all dependent services:
- * - Redis
- * - Temporal
- * - Supplier A
- * - Supplier B
- */
+// GET /health - checks all services
 router.get("/", async (req: Request, res: Response) => {
 	logger.debug("Health check requested");
 
