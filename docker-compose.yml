@@ -3,8 +3,6 @@ services:
   redis:
     image: redis:7-alpine
     container_name: hotel-redis
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -12,14 +10,16 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: always
 
   # Temporal Server
   temporal:
     image: temporalio/auto-setup:1.22.0
     container_name: hotel-temporal
-    ports:
-      - "7233:7233"
     environment:
       - DB=postgresql
       - DB_PORT=5432
@@ -35,7 +35,11 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    restart: always
 
   # PostgreSQL for Temporal
   postgresql:
@@ -44,8 +48,6 @@ services:
     environment:
       POSTGRES_USER: temporal
       POSTGRES_PASSWORD: temporal
-    ports:
-      - "5432:5432" 
     volumes:
       - postgresql_data:/var/lib/postgresql/data
     healthcheck:
@@ -53,21 +55,11 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
-    restart: unless-stopped
-
-  # Temporal Web UI
-  temporal-ui:
-    image: temporalio/ui:2.21.0
-    container_name: hotel-temporal-ui
-    ports:
-      - "8080:8080"
-    environment:
-      - TEMPORAL_ADDRESS=temporal:7233
-      - TEMPORAL_CORS_ORIGINS=http://localhost:3000
-    depends_on:
-      temporal:
-        condition: service_healthy
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: always
 
   # Application API Server
   app:
@@ -86,7 +78,7 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_TTL=300
-      - LOG_LEVEL=info
+      - LOG_LEVEL=warn
     depends_on:
       redis:
         condition: service_healthy
@@ -98,7 +90,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    restart: always
 
   # Temporal Worker
   worker:
@@ -114,13 +110,17 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_TTL=300
-      - LOG_LEVEL=info
+      - LOG_LEVEL=warn
     depends_on:
       redis:
         condition: service_healthy
       temporal:
         condition: service_healthy
-    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    restart: always
 
 volumes:
   redis_data:
