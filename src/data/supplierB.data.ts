@@ -8,7 +8,7 @@ export const supplierBData: Record<string, SupplierHotel[]> = {
 		{
 			hotelId: "b1",
 			name: "Holtin",
-			price: 5340, // Cheaper than Supplier A (6000)
+			price: 6200, // Cheaper than Supplier A (6000)
 			city: "delhi",
 			commissionPct: 20,
 		},
